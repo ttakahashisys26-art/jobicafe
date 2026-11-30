@@ -65,6 +65,9 @@
                     </time>
                     <span>14:00–15:00</span>
                 </div>
+                <a class="event-card__detail" href="event-detail1.html">
+                    詳細を見る →
+                </a>
             </div>
         </article>
 
@@ -94,6 +97,9 @@
                     </time>
                     <span>14:00–15:30</span>
                 </div>
+                <a class="event-card__detail" href="event-detail2.html">
+                    詳細を見る →
+                </a>
             </div>
         </article>
 
@@ -123,6 +129,9 @@
                     </time>
                     <span>18:00–20:00</span>
                 </div>
+                <a class="event-card__detail" href="event-detail3.html">
+                    詳細を見る →
+                </a>
             </div>
         </article>
     </div>
@@ -176,6 +185,9 @@
                 <dd id="dialog-price"></dd>
             </dl>
 
+            <a class="event-dialog__detail" id="dialog-detail-link">
+                詳細ページを見る →
+            </a>
             <form method="dialog">
                 <button class="event-dialog__close">閉じる</button>
             </form>
@@ -191,7 +203,8 @@ const calendarEvents = [
         price: "1,500円",
         description:
             "産地や焙煎の異なる3種類のコーヒーを飲み比べ。" +
-            "スタッフの解説とともに、香りや味わいの違いを楽しめます。"
+            "スタッフの解説とともに、香りや味わいの違いを楽しめます。",
+        url: "event-detail1.html"
     },
     {
         date: "2026-12-12",
@@ -200,7 +213,8 @@ const calendarEvents = [
         price: "1,800円",
         description:
             "季節の素材を使ったスイーツと、相性のよいコーヒーをご用意。" +
-            "ゆったりとした午後のひとときをお過ごしください。"
+            "ゆったりとした午後のひとときをお過ごしください。",
+        url: "event-detail2.html"
     },
     {
         date: "2026-12-19",
@@ -209,7 +223,8 @@ const calendarEvents = [
         price: "2,000円（1ドリンク付き）",
         description:
             "温かいコーヒーとともに、アコースティックギターの生演奏を。" +
-            "やさしい音楽に包まれる夜をお楽しみください。"
+            "やさしい音楽に包まれる夜をお楽しみください。",
+        url: "event-detail3.html"
     }
 ];
 
@@ -247,6 +262,8 @@ function openEventDetails(event) {
     document.getElementById("dialog-date").textContent =
         `${dateFormatter.format(date)} ${event.time}`;
     document.getElementById("dialog-price").textContent = event.price;
+
+    document.getElementById("dialog-detail-link").href = event.url;
 
     eventDialog.showModal();
 }
