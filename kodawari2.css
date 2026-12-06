@@ -1,1 +1,17 @@
 /*  */
+
+.koda{
+ 
+    margin: 9px 0 8px;
+    font-family: var(--font-heading), var(--font-body);
+    font-size: clamp(23px, 3vw, 32px);
+    font-weight: 500;
+    line-height: 1.45;
+
+}
+
+.honbun {
+    margin: 0;
+    font-size: clamp(15px, 2vw, 18px);
+    line-height: 2;
+}
