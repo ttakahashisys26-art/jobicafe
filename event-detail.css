@@ -1,0 +1,293 @@
+.event-detail {
+    --detail-cream: #f8f4ed;
+    --detail-paper: #fffdf9;
+    --detail-brown: #4c3528;
+    --detail-soft: #745a48;
+    --detail-accent: #a96042;
+    --detail-line: #ded2c2;
+    --detail-heading: "Playfair Display", Georgia, serif;
+
+    padding-bottom: 80px;
+    background: var(--detail-cream);
+    color: var(--detail-brown);
+    font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN",
+        Meiryo, sans-serif;
+    line-height: 1.9;
+}
+
+.event-detail,
+.event-detail *,
+.event-detail *::before,
+.event-detail *::after {
+    box-sizing: border-box;
+}
+
+.event-detail__container {
+    width: min(960px, calc(100% - 48px));
+    margin-inline: auto;
+}
+
+/* パンくずリスト */
+.event-breadcrumb {
+    padding-top: 24px;
+    color: var(--detail-soft);
+    font-size: 11px;
+}
+
+.event-breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.event-breadcrumb li + li::before {
+    margin-right: 12px;
+    color: var(--detail-accent);
+    content: "/";
+}
+
+.event-breadcrumb a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.event-breadcrumb a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* イベントタイトル */
+.event-detail__hero {
+    padding: 56px 24px 44px;
+    text-align: center;
+}
+
+.event-detail__eyebrow {
+    margin: 0;
+    color: var(--detail-accent);
+    font-family: var(--detail-heading);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+}
+
+.event-detail__title {
+    margin: 12px 0 16px;
+    font-family: var(--detail-heading);
+    font-size: clamp(40px, 7vw, 72px);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+}
+
+.event-detail__tagline {
+    margin: 0;
+    color: var(--detail-soft);
+    font-size: clamp(14px, 2vw, 17px);
+}
+
+.event-detail__date {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 20px;
+    margin: 24px 0 0;
+    color: var(--detail-accent);
+    font-family: var(--detail-heading);
+    font-size: 15px;
+    letter-spacing: 0.04em;
+}
+
+/* メイン画像 */
+.event-detail__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 1px solid var(--detail-line);
+}
+
+/* 本文 */
+.event-detail__section {
+    max-width: 760px;
+    margin: 56px auto 0;
+}
+
+.event-detail__section h2,
+.event-participation h2 {
+    margin: 8px 0 24px;
+    font-size: clamp(21px, 3vw, 28px);
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.event-detail__section > p:not(.event-detail__eyebrow) {
+    margin: 0 0 16px;
+    color: var(--detail-soft);
+    font-size: 15px;
+}
+
+/* 当日の体験内容 */
+.event-experience {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: experience;
+}
+
+.event-experience li {
+    position: relative;
+    padding: 24px 0 24px 58px;
+    border-top: 1px solid var(--detail-line);
+    counter-increment: experience;
+}
+
+.event-experience li:last-child {
+    border-bottom: 1px solid var(--detail-line);
+}
+
+.event-experience li::before {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    color: var(--detail-accent);
+    font-family: var(--detail-heading);
+    font-size: 28px;
+    content: counter(experience, decimal-leading-zero);
+}
+
+.event-experience h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.event-experience p {
+    margin: 0;
+    color: var(--detail-soft);
+    font-size: 14px;
+}
+
+/* 開催情報 */
+.event-information {
+    margin: 0;
+    border-top: 1px solid var(--detail-line);
+}
+
+.event-information > div {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 24px;
+    padding: 18px 8px;
+    border-bottom: 1px solid var(--detail-line);
+    font-size: 14px;
+}
+
+.event-information dt {
+    font-weight: 600;
+}
+
+.event-information dd {
+    margin: 0;
+    color: var(--detail-soft);
+}
+
+.event-information__note {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+}
+
+/* 参加案内 */
+.event-participation {
+    max-width: 760px;
+    margin: 56px auto 0;
+    padding: 32px;
+    border: 1px solid var(--detail-line);
+    background: var(--detail-paper);
+}
+
+.event-participation p:not(.event-detail__eyebrow) {
+    color: var(--detail-soft);
+    font-size: 14px;
+}
+
+.event-participation .event-participation__note {
+    margin-bottom: 0;
+    font-size: 12px;
+}
+
+.event-detail__sample-note {
+    margin: 24px 0 0;
+    color: var(--detail-soft);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* 一覧へ戻る */
+.event-detail__back {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.event-detail__back a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 24px;
+    border: 1px solid var(--detail-accent);
+    color: var(--detail-accent);
+    font-size: 13px;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.event-detail__back a:hover {
+    background: var(--detail-accent);
+    color: white;
+}
+
+.event-detail a:focus-visible {
+    outline: 3px solid var(--detail-accent);
+    outline-offset: 4px;
+}
+
+/* スマートフォン */
+@media (max-width: 600px) {
+    .event-detail {
+        padding-bottom: 56px;
+    }
+
+    .event-detail__container {
+        width: calc(100% - 32px);
+    }
+
+    .event-detail__hero {
+        padding: 40px 16px 32px;
+    }
+
+    .event-detail__section {
+        margin-top: 40px;
+    }
+
+    .event-information > div {
+        grid-template-columns: 1fr;
+        gap: 4px;
+        padding: 16px 0;
+    }
+
+    .event-participation {
+        margin-top: 40px;
+        padding: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .event-detail__back a {
+        transition: none;
+    }
+}
